@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Worker & Admin Portal - v20261201-1004</title>
+<meta charset="UTF-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Worker & Admin Portal - v20261207-0937</title>
 <style>
 :root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#68758b;--brand:#2457d6;--line:#e4e9f2;--green:#13845b;--red:#c43d4b}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,'Noto Sans Bengali',sans-serif;color:var(--ink)}header{background:#14264b;color:#fff;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}header h1{font-size:19px;margin:0}header small{opacity:.8}.wrap{max-width:1100px;margin:24px auto;padding:0 14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px #1b31500a}.login{max-width:430px;margin:7vh auto}.row{display:flex;gap:12px;flex-wrap:wrap}.field{flex:1;min-width:150px;margin:8px 0}label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}input,select,textarea{width:100%;padding:11px;border:1px solid #ccd5e3;border-radius:9px;background:#fff;font-size:15px;color:var(--ink)}button{border:0;border-radius:9px;padding:11px 15px;background:var(--brand);color:white;font-weight:600;cursor:pointer}button.secondary{background:#e9eef9;color:#24427f}button.danger{background:#b93646}button.green{background:var(--green)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#e7edf8;color:#234078}.tabs button.active{background:var(--brand);color:#fff}.hidden{display:none!important}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{padding:14px;background:#f6f8fc;border-radius:11px}.stat b{font-size:22px;display:block;margin-top:5px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}th{background:#f6f8fc;color:#526078}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#e9efff;color:#234da8;font-size:12px}.actions{display:flex;gap:7px;flex-wrap:wrap}.notice{background:#fff7df;border:1px solid #f0dfaa;padding:12px;border-radius:10px;color:#70591b;font-size:13px;line-height:1.5}.right{display:flex;justify-content:flex-end}.section-title{margin:0 0 12px;font-size:18px}.subtle{font-size:12px;color:var(--muted)}
 .slip-preview-box{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
@@ -19,17 +19,66 @@ table.slip .signature{height:52px;text-align:center;vertical-align:bottom!import
 table.slip tr.meta td:first-child{width:32%;font-weight:bold}
 .code-box{font-family:monospace;font-size:12px;background:#f6f8fc;border:1px solid #ccd5e3;border-radius:9px;padding:10px;word-break:break-all}
 .bookmark-btn{display:inline-block;padding:10px 14px;background:#13845b;color:#fff;text-decoration:none;border-radius:9px;font-weight:600;font-size:14px}
+.excel-box{background:#f8faff;border:1px dashed #9cb4e8;border-radius:12px;padding:15px;margin-bottom:16px}
+.badge-ok{background:#e3f7ef;color:#116e4b;padding:3px 8px;border-radius:12px;font-size:12px;font-weight:600}
+.badge-warn{background:#fdebec;color:#a82a37;padding:3px 8px;border-radius:12px;font-size:12px;font-weight:600}
+.st-p{color:#13845b;font-weight:700}
+.st-a{color:#c43d4b;font-weight:700}
 @media(max-width:600px){header{align-items:flex-start;flex-direction:column}.wrap{margin:14px auto}.card{padding:14px}}
 </style></head><body>
-<header><div><h1>Worker & Admin Portal</h1><small>Attendance • Wages • Allowances • CLIP Sync</small></div><div id="topUser" class="subtle"></div></header>
+<header><div><h1>Worker & Admin Portal</h1><small>Attendance • CLIP Excel Import • Wages • CLIP Sync</small></div><div id="topUser" class="subtle"></div></header>
 <div class="wrap">
 <section id="loginView" class="card login"><h2 style="margin-top:0">লগইন করুন</h2><div class="field"><label>লগইন ধরন</label><select id="role"><option value="worker">Worker Login</option><option value="admin">Admin Login</option></select></div><div class="field"><label>Worker ID / Admin Username</label><input id="username" placeholder="Worker ID অথবা admin"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="পাসওয়ার্ড"></div><button id="loginBtn" type="button" style="width:100%;margin-top:8px">Login</button><p id="loginError" style="color:var(--red);font-size:13px"></p></section>
 <section id="appView" class="hidden"><div class="right" style="margin-bottom:12px"><button class="secondary" onclick="logout()">Logout</button></div><div id="adminPanel" class="hidden">
 <div class="tabs"><button class="active" onclick="showTab('dashboard',this)">Dashboard</button><button onclick="showTab('workers',this)">Workers</button><button onclick="showTab('attendance',this)">Attendance</button><button onclick="showTab('payroll',this)">Wages & Allowances</button><button onclick="showTab('clipSync',this)">CLIP Timesheet Sync</button><button onclick="showTab('settings',this)">Settings</button></div>
 <div id="dashboard" class="tab card"><h2 class="section-title">Admin Dashboard</h2><div class="stats" id="dashStats"></div></div>
 <div id="workers" class="tab card hidden"><h2 class="section-title">Worker Management</h2><input type="hidden" id="editId"><div class="row"><div class="field"><label>Worker ID</label><input id="wId" placeholder="W001"></div><div class="field"><label>Worker Name</label><input id="wName" placeholder="Worker name"></div><div class="field"><label>Password</label><input id="wPass" placeholder="কমপক্ষে 6 অক্ষর"></div></div><div class="row"><div class="field"><label>Daily Wage (₹)</label><input id="wRate" type="number" min="0" value="500"></div><div class="field"><label>Overtime Rate / Hour (₹)</label><input id="wOT" type="number" min="0" value="60"></div><div class="field"><label>Other Monthly Allowance (₹)</label><input id="wAllow" type="number" min="0" value="0"></div></div><div class="actions"><button onclick="saveWorker()">Save Worker</button><button class="secondary" onclick="clearWorkerForm()">Clear</button></div><div class="tablewrap" style="margin-top:16px"><table><thead><tr><th>ID</th><th>Name</th><th>Daily Wage</th><th>Allowance</th><th>Action</th></tr></thead><tbody id="workerRows"></tbody></table></div></div>
-<div id="attendance" class="tab card hidden"><h2 class="section-title">Monthly Attendance Entry</h2><div class="row"><div class="field"><label>Worker</label><select id="attWorker" onchange="renderAttendance()"></select></div><div class="field"><label>Month</label><input id="attMonth" type="month" onchange="renderAttendance()"></div></div><div class="row"><div class="field"><label>Date</label><input id="attDate" type="date"></div><div class="field"><label>Status</label><select id="attStatus"><option value="P">Present (P)</option><option value="A">Absent (A)</option><option value="H">Half Day (H)</option><option value="WO">Weekly Off (WO)</option><option value="PH">Paid Holiday (PH)</option><option value="HOL">Holiday (H)</option><option value="WOP">Weekly Off Present (WO/P)</option><option value="EL">Earned Leave (EL)</option></select></div><div class="field"><label>Overtime Hours</label><input id="attOT" type="number" min="0" step="0.5" value="0"></div></div><button onclick="saveAttendance()">Save Attendance</button><div class="tablewrap" style="margin-top:16px"><table><thead><tr><th>Date</th><th>Worker</th><th>Status</th><th>OT Hours</th><th>Action</th></tr></thead><tbody id="attRows"></tbody></table></div></div>
-<div id="payroll" class="tab card hidden"><h2 class="section-title">Wages & Allowances Calculation</h2><div class="row"><div class="field"><label>Worker</label><select id="payWorker" onchange="loadELInputs();adminPayroll()"></select></div><div class="field"><label>Month</label><input id="payMonth" type="month" onchange="loadELInputs();adminPayroll()"></div></div><div class="row"><div class="field"><label>Earned Leave Days (EL)</label><input id="elDays" type="number" min="0" step="0.5" value="0"></div><div class="field"><label>EL Rate / Day (₹) — default Daily Wage</label><input id="elRate" type="number" min="0" step="0.01" value="0"></div></div><div class="actions"><button class="green" onclick="saveELDetails()">Save EL Details</button><button onclick="calculateAndFill()">Calculate</button><button class="secondary" onclick="loadWorkerAllowanceEditor()">Edit This Worker Allowances</button></div><div id="workerAllowanceEditor" class="card hidden" style="margin-top:14px;background:#f8faff"><h3 class="section-title">Selected Worker-এর আলাদা Allowance Rate</h3><p class="subtle">এখানে পরিবর্তন করলে শুধু নির্বাচিত Worker-এর জন্য প্রযোজ্য হবে। Global Settings অপরিবর্তিত থাকবে।</p><div class="tablewrap"><table style="min-width:600px"><thead><tr><th>Allowance</th><th>Type</th><th>Rate</th></tr></thead><tbody id="workerAllowanceRows"></tbody></table></div><div class="actions" style="margin-top:12px"><button class="green" onclick="saveWorkerAllowanceOverrides()">Save Worker Allowances</button><button class="secondary" onclick="resetWorkerAllowanceOverrides()">Use Global Rates</button></div></div><div class="notice" style="margin-top:12px">সব Allowance হাজিরার দিন (P, Half Day, WO/P) × নির্ধারিত দৈনিক Rate অনুযায়ী হবে। P, WO/P = ১ দিন; Half Day = ০.৫ দিন; A, WO, Holiday = ০ দিন। Attendance-এ EL সিলেক্ট করলে আলাদাভাবে Earned Leave Days ও Amount-এ বসবে এবং PH সিলেক্ট করলে শুধুমাত্র Amount of Holiday-তে PH-এর টাকা (১ PH = ২ × Daily Wage) বসবে (হাজিরার দিনে যোগ হবে না)। Performance ₹38 + Washing ₹10 + Attd. ₹12 + Cycle ₹20 + Education ₹20 + Special ₹23 প্রতি হাজিরার দিন। Room = Daily Wage ÷ 100 × 5 × হাজিরার দিন।</div><div id="payResult" style="margin-top:16px"></div><div id="slipEditor" class="card" style="margin-top:16px;background:#f8faff"><h3 class="section-title">Wage Slip-এর সব তথ্য ও Amount Edit করুন</h3><p class="subtle">Worker ও Month নির্বাচন করে Calculate চাপুন। নিচের যেকোনো নাম/টাকা পরিবর্তন করে Save করলে শুধু ওই Worker ও মাসের জন্য সংরক্ষিত হবে এবং Payslip-এ দেখাবে।</p><div id="slipEditFields" class="row"></div><div id="slipTotals" class="stats" style="margin:12px 0"></div><div class="actions"><button class="green" onclick="saveSlipEdits()">Save Wage Slip Changes</button><button class="secondary" onclick="adminPayroll()">Reset Unsaved Changes</button></div></div></div>
+<div id="attendance" class="tab card hidden">
+  <h2 class="section-title">Monthly Attendance Entry</h2>
+
+  <!-- Excel Upload Section -->
+  <div class="excel-box">
+    <h3 class="section-title" style="font-size:16px;margin-bottom:6px">CLIP Timesheet / Excel ফাইল আপলোড (.xlsx / .xls / .csv)</h3>
+    <p class="subtle" style="margin-top:0;line-height:1.6">
+      <b>CLIP Timesheet Export</b> (যেমন: <code>Timesheet_export_....xlsx</code>) সরাসরি আপলোড করুন:<br>
+      • <code>Person Id</code> বা <code>Person Name</code> (যেমন <code>ARUP - BHASKAR</code> বা <code>ARUP BHASKAR</code>) অটোমেটিক আপনার Worker-দের সাথে মিলে যাবে।<br>
+      • <code>Schedule Date</code> অনুযায়ী যে সারিতে <b>In Punch Date</b> বা <b>Out Punch Date</b> দেওয়া থাকবে সেটি <b>Present (P)</b> হিসেবে বসবে, আর যেখানে কোনো পাঞ্চ ডেট ফাঁকা থাকবে সেটি <b>Absent (Ab / A)</b> হিসেবে বসবে। (<code>OT Approved</code> থাকলে সেটিও অটোমেটিক যুক্ত হবে)।
+    </p>
+    <div class="row" style="align-items:flex-end">
+      <div class="field">
+        <label>Default Month (যদি শিটে শুধু 1, 2, 3... কলাম থাকে)</label>
+        <input id="excelDefaultMonth" type="month">
+      </div>
+      <div class="field" style="flex:2">
+        <label>Excel ফাইল নির্বাচন করুন</label>
+        <input id="excelFileInput" type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelUpload(event)">
+      </div>
+      <div class="field" style="flex:0;min-width:210px">
+        <button type="button" class="secondary" style="width:100%" onclick="downloadSampleExcel()">Sample Excel ডাউনলোড</button>
+      </div>
+    </div>
+    <div id="excelPreviewArea" class="hidden" style="margin-top:12px">
+      <div id="excelSummaryBanner" class="notice" style="margin-bottom:10px"></div>
+      <div class="tablewrap" style="max-height:280px;background:#fff;border:1px solid var(--line);border-radius:9px">
+        <table style="min-width:650px">
+          <thead><tr><th>Excel Person ID / Name</th><th>ম্যাচ হওয়া Worker</th><th>Schedule Date</th><th>In / Out Punch</th><th>Status</th><th>OT</th><th>অবস্থা</th></tr></thead>
+          <tbody id="excelPreviewRows"></tbody>
+        </table>
+      </div>
+      <div class="actions" style="margin-top:12px">
+        <button type="button" class="green" id="confirmExcelImportBtn" onclick="confirmExcelImport()">Save All Matched Attendance</button>
+        <button type="button" class="secondary" onclick="clearExcelImport()">Cancel / Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manual Attendance Entry -->
+  <div class="row"><div class="field"><label>Worker</label><select id="attWorker" onchange="renderAttendance()"></select></div><div class="field"><label>Month</label><input id="attMonth" type="month" onchange="renderAttendance()"></div></div>
+  <div class="row"><div class="field"><label>Date</label><input id="attDate" type="date"></div><div class="field"><label>Status</label><select id="attStatus"><option value="P">Present (P)</option><option value="A">Absent (Ab / A)</option><option value="H">Half Day (H)</option><option value="WO">Weekly Off (WO)</option><option value="PH">Paid Holiday (PH)</option><option value="HOL">Holiday (H)</option><option value="WOP">Weekly Off Present (WO/P)</option><option value="EL">Earned Leave (EL)</option></select></div><div class="field"><label>Overtime Hours</label><input id="attOT" type="number" min="0" step="0.5" value="0"></div></div>
+  <button onclick="saveAttendance()">Save Attendance</button>
+  <div class="tablewrap" style="margin-top:16px"><table><thead><tr><th>Date</th><th>Worker</th><th>Status</th><th>OT Hours</th><th>Action</th></tr></thead><tbody id="attRows"></tbody></table></div>
+</div>
+<div id="payroll" class="tab card hidden"><h2 class="section-title">Wages & Allowances Calculation</h2><div class="row"><div class="field"><label>Worker</label><select id="payWorker" onchange="loadELInputs();adminPayroll()"></select></div><div class="field"><label>Month</label><input id="payMonth" type="month" onchange="loadELInputs();adminPayroll()"></div></div><div class="row"><div class="field"><label>Earned Leave Days (EL)</label><input id="elDays" type="number" min="0" step="0.5" value="0"></div><div class="field"><label>EL Rate / Day (₹) — default Daily Wage</label><input id="elRate" type="number" min="0" step="0.01" value="0"></div></div><div class="actions"><button class="green" onclick="saveELDetails()">Save EL Details</button><button onclick="calculateAndFill()">Calculate</button><button class="secondary" onclick="loadWorkerAllowanceEditor()">Edit This Worker Allowances</button></div><div id="workerAllowanceEditor" class="card hidden" style="margin-top:14px;background:#f8faff"><h3 class="section-title">Selected Worker-এর আলাদা Allowance Rate</h3><p class="subtle">এখানে পরিবর্তন করলে শুধু নির্বাচিত Worker-এর জন্য প্রযোজ্য হবে। Global Settings অপরিবর্তিত থাকবে।</p><div class="tablewrap"><table style="min-width:600px"><thead><tr><th>Allowance</th><th>Type</th><th>Rate</th></tr></thead><tbody id="workerAllowanceRows"></tbody></table></div><div class="actions" style="margin-top:12px"><button class="green" onclick="saveWorkerAllowanceOverrides()">Save Worker Allowances</button><button class="secondary" onclick="resetWorkerAllowanceOverrides()">Use Global Rates</button></div></div><div class="notice" style="margin-top:12px">সব Allowance হাজিরার দিন (P, Half Day, WO/P) × নির্ধারিত দৈনিক Rate অনুযায়ী হবে। P, WO/P = ১ দিন; Half Day = ০.৫ দিন; Ab (A), WO, Holiday = ০ দিন। Attendance-এ EL সিলেক্ট করলে আলাদাভাবে Earned Leave Days ও Amount-এ বসবে এবং PH সিলেক্ট করলে শুধুমাত্র Amount of Holiday-তে PH-এর টাকা (১ PH = ২ × Daily Wage) বসবে (হাজিরার দিনে যোগ হবে না)। Performance ₹38 + Washing ₹10 + Attd. ₹12 + Cycle ₹20 + Education ₹20 + Special ₹23 প্রতি হাজিরার দিন। Room = Daily Wage ÷ 100 × 5 × হাজিরার দিন।</div><div id="payResult" style="margin-top:16px"></div><div id="slipEditor" class="card" style="margin-top:16px;background:#f8faff"><h3 class="section-title">Wage Slip-এর সব তথ্য ও Amount Edit করুন</h3><p class="subtle">Worker ও Month নির্বাচন করে Calculate চাপুন। নিচের যেকোনো নাম/টাকা পরিবর্তন করে Save করলে শুধু ওই Worker ও মাসের জন্য সংরক্ষিত হবে এবং Payslip-এ দেখাবে।</p><div id="slipEditFields" class="row"></div><div id="slipTotals" class="stats" style="margin:12px 0"></div><div class="actions"><button class="green" onclick="saveSlipEdits()">Save Wage Slip Changes</button><button class="secondary" onclick="adminPayroll()">Reset Unsaved Changes</button></div></div></div>
 
 <div id="clipSync" class="tab card hidden">
   <h2 class="section-title">CLIP Portal (clip.utclconnect.com) Timesheet Auto-Fill</h2>
@@ -69,7 +118,7 @@ table.slip tr.meta td:first-child{width:32%;font-weight:bold}
 <div id="workerPanel" class="hidden"><div class="card"><h2 class="section-title" id="workerWelcome">Worker Dashboard</h2><div class="row"><div class="field"><label>Month</label><input id="workerMonth" type="month"></div><div class="field" style="align-self:end"><button onclick="workerPayroll()">View Monthly Details</button></div></div><div id="workerResult"></div></div><div class="card"><h3 class="section-title">My Attendance</h3><div class="tablewrap"><table><thead><tr><th>Date</th><th>Status</th><th>OT Hours</th></tr></thead><tbody id="myAttRows"></tbody></table></div></div></div>
 </section><p class="subtle" style="text-align:center">Worker & Admin Portal • Firebase Admin Cloud Sync</p></div>
 <script>
-const KEY='worker_admin_portal_v1';let db=JSON.parse(localStorage.getItem(KEY)||'null');if(!db){db={adminPass:'admin123',workers:[],attendance:[]};localStorage.setItem(KEY,JSON.stringify(db))}db.adminPass='admin123';localStorage.setItem(KEY,JSON.stringify(db));if(!Array.isArray(db.allowanceRules)){db.allowanceRules=[{id:'performance',name:'Performance Allowance',type:'fixed',rate:38},{id:'washing',name:'Washing Allow.',type:'fixed',rate:10},{id:'attendance',name:'Attd. Allow.',type:'fixed',rate:12},{id:'cycle',name:'Cycle Allow.',type:'fixed',rate:20},{id:'room',name:'Room',type:'percent',rate:5},{id:'education',name:'Education Allow.',type:'fixed',rate:20},{id:'special',name:'Special Allow.',type:'fixed',rate:23}];localStorage.setItem(KEY,JSON.stringify(db))}if(!db.elRecords)db.elRecords={};if(!db.slipEdits)db.slipEdits={};if(!db.slipMeta)db.slipMeta={contractor:'M/S Habibur Hossain',contractorAddress:'Vill- Dakshinpara, P.O.- Gankar, Dist- Murshidabad, Pin- 742227',siteOffice:'Sonar Bangla Cement Works, Vill- Dhalo, P.O.- Gankar, P.S.- Raghunathganj, Dist- Murshidabad, State- West Bengal, Pin- 742227',nature:'Semi-Skilled at Sonar Bangla Cement'};let current=null;const $=id=>document.getElementById(id);const today=new Date();const ym=today.toISOString().slice(0,7);$('attMonth').value=ym;$('payMonth').value=ym;$('workerMonth').value=ym;if($('clipMonth'))$('clipMonth').value=ym;$('attDate').value=today.toISOString().slice(0,10);
+const KEY='worker_admin_portal_v1';let db=JSON.parse(localStorage.getItem(KEY)||'null');if(!db){db={adminPass:'admin123',workers:[],attendance:[]};localStorage.setItem(KEY,JSON.stringify(db))}db.adminPass='admin123';localStorage.setItem(KEY,JSON.stringify(db));if(!Array.isArray(db.allowanceRules)){db.allowanceRules=[{id:'performance',name:'Performance Allowance',type:'fixed',rate:38},{id:'washing',name:'Washing Allow.',type:'fixed',rate:10},{id:'attendance',name:'Attd. Allow.',type:'fixed',rate:12},{id:'cycle',name:'Cycle Allow.',type:'fixed',rate:20},{id:'room',name:'Room',type:'percent',rate:5},{id:'education',name:'Education Allow.',type:'fixed',rate:20},{id:'special',name:'Special Allow.',type:'fixed',rate:23}];localStorage.setItem(KEY,JSON.stringify(db))}if(!db.elRecords)db.elRecords={};if(!db.slipEdits)db.slipEdits={};if(!db.slipMeta)db.slipMeta={contractor:'M/S Habibur Hossain',contractorAddress:'Vill- Dakshinpara, P.O.- Gankar, Dist- Murshidabad, Pin- 742227',siteOffice:'Sonar Bangla Cement Works, Vill- Dhalo, P.O.- Gankar, P.S.- Raghunathganj, Dist- Murshidabad, State- West Bengal, Pin- 742227',nature:'Semi-Skilled at Sonar Bangla Cement'};let current=null;const $=id=>document.getElementById(id);const today=new Date();const ym=today.toISOString().slice(0,7);$('attMonth').value=ym;$('payMonth').value=ym;$('workerMonth').value=ym;if($('clipMonth'))$('clipMonth').value=ym;if($('excelDefaultMonth'))$('excelDefaultMonth').value=ym;$('attDate').value=today.toISOString().slice(0,10);
 function saveDB(){localStorage.setItem(KEY,JSON.stringify(db));if(window.firebaseBridge?.isAdmin)return window.firebaseBridge.save(db).catch(e=>{console.error('Cloud save failed',e);alert('Cloud Sync ব্যর্থ হয়েছে: '+(e.message||e));throw e;});return Promise.resolve();}
 window.setCloudDatabase=function(database){db=database;localStorage.setItem(KEY,JSON.stringify(db));if(current?.role==='admin')refreshAdmin();else if(current?.role==='worker')workerPayroll();};async function login(){let role=$('role').value,u=$('username').value.trim(),p=$('password').value;try{
  if(!window.firebaseBridge) throw new Error('Firebase চালু হয়নি। পেজটি HTTPS থেকে খুলুন।');
@@ -118,8 +167,347 @@ async function saveAttendance(){
   }
   alert('Attendance saved');
 }
-function renderAttendance(){let month=$('attMonth').value||ym,selectedWorker=$('attWorker').value;$('attRows').innerHTML=db.attendance.filter(a=>a.date.startsWith(month)&&a.workerId===selectedWorker).sort((a,b)=>a.date.localeCompare(b.date)).map(a=>{let w=db.workers.find(x=>x.id===a.workerId);return `<tr><td>${a.date}</td><td>${esc(w?.name||a.workerId)}</td><td>${a.status}</td><td>${a.ot}</td><td><button class="danger" onclick="delAtt('${js(a.workerId)}','${a.date}')">Delete</button></td></tr>`}).join('')}
+function displayStatus(st){return st==='A'?'Ab (A)':st;}
+function renderAttendance(){let month=$('attMonth').value||ym,selectedWorker=$('attWorker').value;$('attRows').innerHTML=db.attendance.filter(a=>a.date.startsWith(month)&&a.workerId===selectedWorker).sort((a,b)=>a.date.localeCompare(b.date)).map(a=>{let w=db.workers.find(x=>x.id===a.workerId);return `<tr><td>${a.date}</td><td>${esc(w?.name||a.workerId)}</td><td><b>${displayStatus(a.status)}</b></td><td>${a.ot}</td><td><button class="danger" onclick="delAtt('${js(a.workerId)}','${a.date}')">Delete</button></td></tr>`}).join('')}
 function delAtt(id,date){db.attendance=db.attendance.filter(a=>!(a.workerId===id&&a.date===date));saveDB();renderAttendance();if($('payWorker').value===id && $('payMonth').value===date.slice(0,7)){loadELInputs();adminPayroll();}}
+
+/* ================= EXCEL & CLIP TIMESHEET IMPORT SYSTEM ================= */
+let parsedExcelEntries=[];
+function loadSheetJSLib(){
+  return new Promise((resolve,reject)=>{
+    if(window.XLSX)return resolve(window.XLSX);
+    let existing=document.querySelector('script[data-xlsx-lib="1"]');
+    if(existing){
+      existing.addEventListener('load',()=>resolve(window.XLSX));
+      existing.addEventListener('error',reject);
+      return;
+    }
+    const s=document.createElement('script');
+    s.src='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+    s.dataset.xlsxLib='1';
+    s.onload=()=>resolve(window.XLSX);
+    s.onerror=reject;
+    document.head.appendChild(s);
+  });
+}
+function normalizeStr(v){
+  return String(v??'')
+    .trim()
+    .toLowerCase()
+    .replace(/[-_.]+/g,' ')
+    .replace(/\s+/g,' ');
+}
+function findMatchedWorker(rawId,rawName){
+  const idNorm=normalizeStr(rawId);
+  const nameNorm=normalizeStr(rawName);
+  if(idNorm){
+    let exactId=db.workers.find(w=>normalizeStr(w.id)===idNorm);
+    if(exactId)return exactId;
+  }
+  if(nameNorm){
+    let exactName=db.workers.find(w=>normalizeStr(w.name)===nameNorm);
+    if(exactName)return exactName;
+    let combined=db.workers.find(w=>{
+      const wn=normalizeStr(w.name);
+      const wi=normalizeStr(w.id);
+      return (wi && nameNorm.includes(wi)) || (wn && (wn.includes(nameNorm) || nameNorm.includes(wn)));
+    });
+    if(combined)return combined;
+  }
+  if(idNorm){
+    let fallbackName=db.workers.find(w=>normalizeStr(w.name)===idNorm);
+    if(fallbackName)return fallbackName;
+  }
+  return null;
+}
+function normalizeAttStatus(rawVal){
+  if(rawVal===null||rawVal===undefined)return null;
+  let txt=String(rawVal).trim().toUpperCase();
+  if(!txt || txt==='-' || txt==='NA' || txt==='N/A')return null;
+  let ot=0;
+  const otMatch=txt.match(/^([A-Z/]+)\s*(?:\+|\(|:)\s*(\d+(?:\.\d+)?)\)?$/);
+  if(otMatch){
+    txt=otMatch[1].trim();
+    ot=parseFloat(otMatch[2])||0;
+  }
+  const map={
+    'P':'P','PRESENT':'P','1':'P',
+    'A':'A','AB':'A','ABSENT':'A','0':'A',
+    'H':'H','HALF':'H','HALF DAY':'H','HD':'H','0.5':'H',
+    'WO':'WO','WEEKLY OFF':'WO','OFF':'WO','W/O':'WO',
+    'PH':'PH','PAID HOLIDAY':'PH',
+    'HOL':'HOL','HOLIDAY':'HOL',
+    'WOP':'WOP','WO/P':'WOP','WEEKLY OFF PRESENT':'WOP','WOPRESENT':'WOP',
+    'EL':'EL','EARNED LEAVE':'EL','LEAVE':'EL'
+  };
+  const status=map[txt];
+  if(!status)return null;
+  return {status,ot};
+}
+function parseOtHours(val){
+  if(val===null||val===undefined||val==='')return 0;
+  if(typeof val==='number'){
+    // If Excel stored time fraction (e.g. 0.0833 = 2 hours)
+    if(val>0 && val<1)return Math.round(val*24*100)/100;
+    return val;
+  }
+  const s=String(val).trim();
+  const hm=s.match(/^(\d{1,2}):(\d{2})$/);
+  if(hm){
+    return Math.round((parseInt(hm[1],10)+parseInt(hm[2],10)/60)*100)/100;
+  }
+  return parseFloat(s)||0;
+}
+function parseExcelDateHeader(header,defaultMonth){
+  const h=String(header??'').trim();
+  if(!h)return null;
+  // YYYY-MM-DD or YYYY/MM/DD
+  let m1=h.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+  if(m1)return `${m1[1]}-${m1[2].padStart(2,'0')}-${m1[3].padStart(2,'0')}`;
+  // DD-MM-YYYY or DD/MM/YYYY
+  let m2=h.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+  if(m2)return `${m2[3]}-${m2[2].padStart(2,'0')}-${m2[1].padStart(2,'0')}`;
+  // Pure day number 1..31 or D1..D31 or "01 Dec"
+  let m3=h.match(/^(?:D|DAY)?\s*0?([1-9]|[12]\d|3[01])(?:\s*[A-Za-z]{3,9})?$/i);
+  if(m3 && defaultMonth){
+    return `${defaultMonth}-${String(m3[1]).padStart(2,'0')}`;
+  }
+  return null;
+}
+function parseExcelCellDate(val,defaultMonth){
+  if(val===null||val===undefined||val==='')return null;
+  if(typeof val==='number' && window.XLSX?.SSF){
+    const d=window.XLSX.SSF.parse_date_code(val);
+    if(d && d.y && d.m && d.d){
+      return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
+    }
+  }
+  return parseExcelDateHeader(String(val),defaultMonth);
+}
+function hasPunchValue(v){
+  if(v===null||v===undefined)return false;
+  const s=String(v).trim();
+  return s!=='' && s!=='-' && s.toLowerCase()!=='nan' && s.toLowerCase()!=='null';
+}
+async function handleExcelUpload(event){
+  const file=event.target.files?.[0];
+  if(!file)return;
+  if(!db.workers.length){
+    alert('আগে Workers ট্যাবে গিয়ে Worker যোগ করুন, তারপর Excel আপলোড করুন।');
+    event.target.value='';
+    return;
+  }
+  try{
+    const XLSX=await loadSheetJSLib();
+    const data=await file.arrayBuffer();
+    const workbook=XLSX.read(data,{type:'array'});
+    const sheetName=workbook.SheetNames[0];
+    const sheet=workbook.Sheets[sheetName];
+    const rows=XLSX.utils.sheet_to_json(sheet,{defval:''});
+    if(!rows.length){
+      alert('এক্সেল শিটে কোনো ডেটা পাওয়া যায়নি।');
+      return;
+    }
+    const defaultMonth=$('excelDefaultMonth').value||$('attMonth').value||ym;
+    const headers=Object.keys(rows[0]);
+
+    const idCol=headers.find(h=>/^(person\s*id|worker\s*id|emp\s*id|employee\s*id|id|code)$/i.test(h.trim()));
+    const nameCol=headers.find(h=>/^(person\s*name|worker\s*name|emp\s*name|employee\s*name|name|worker)$/i.test(h.trim()));
+    const schedDateCol=headers.find(h=>/^(schedule\s*date|date|att\s*date|attendance\s*date)$/i.test(h.trim()));
+    const inDateCol=headers.find(h=>/^(in\s*punch\s*date|in\s*date|punch\s*in\s*date|in\s*time|in\s*punch)$/i.test(h.trim()));
+    const outDateCol=headers.find(h=>/^(out\s*punch\s*date|out\s*date|punch\s*out\s*date|out\s*time|out\s*punch)$/i.test(h.trim()));
+    const statusCol=headers.find(h=>/^(status|att|attendance|present|mark)$/i.test(h.trim()));
+    const otCol=headers.find(h=>/^(ot\s*approved|ot|overtime|ot\s*hours|overtime\s*hours)$/i.test(h.trim()));
+
+    if(!idCol && !nameCol){
+      alert('এক্সেল ফাইলে "Person Id / Worker ID" অথবা "Person Name / Worker Name" নামে কোনো কলাম পাওয়া যায়নি।');
+      return;
+    }
+
+    parsedExcelEntries=[];
+    const dateHeaders=headers
+      .map(h=>({header:h,date:parseExcelDateHeader(h,defaultMonth)}))
+      .filter(x=>x.date!==null);
+
+    if((inDateCol || outDateCol) && schedDateCol){
+      // CLIP Timesheet Export Format: Person Id | Person Name | Schedule Date | In Punch Date | Out Punch Date
+      for(const r of rows){
+        const rawId=idCol?r[idCol]:'';
+        const rawName=nameCol?r[nameCol]:'';
+        if(!String(rawId).trim() && !String(rawName).trim())continue;
+        const workerObj=findMatchedWorker(rawId,rawName);
+        const parsedDate=parseExcelCellDate(r[schedDateCol],defaultMonth);
+        if(!parsedDate)continue;
+
+        const inVal=inDateCol?r[inDateCol]:'';
+        const outVal=outDateCol?r[outDateCol]:'';
+        const hasPunch=hasPunchValue(inVal) || hasPunchValue(outVal);
+        const status=hasPunch?'P':'A';
+        const ot=otCol?parseOtHours(r[otCol]):0;
+        const punchInfo=hasPunch
+          ? `${hasPunchValue(inVal)?String(inVal).trim():'-'} / ${hasPunchValue(outVal)?String(outVal).trim():'-'}`
+          : 'No Date (ফাঁকা)';
+
+        parsedExcelEntries.push({
+          rawLabel:[String(rawId||'').trim(),String(rawName||'').trim()].filter(Boolean).join(' - '),
+          worker:workerObj,
+          date:parsedDate,
+          punchInfo,
+          status,
+          ot
+        });
+      }
+    }else if(schedDateCol && statusCol){
+      // Row-wise format: Worker ID/Name | Date | Status | OT
+      for(const r of rows){
+        const rawId=idCol?r[idCol]:'';
+        const rawName=nameCol?r[nameCol]:'';
+        if(!String(rawId).trim() && !String(rawName).trim())continue;
+        const workerObj=findMatchedWorker(rawId,rawName);
+        const parsedDate=parseExcelCellDate(r[schedDateCol],defaultMonth);
+        const parsedSt=normalizeAttStatus(r[statusCol]);
+        const extraOt=otCol?parseOtHours(r[otCol]):0;
+        if(parsedDate && parsedSt){
+          parsedExcelEntries.push({
+            rawLabel:[String(rawId||'').trim(),String(rawName||'').trim()].filter(Boolean).join(' - '),
+            worker:workerObj,
+            date:parsedDate,
+            punchInfo:'Status Column',
+            status:parsedSt.status,
+            ot:extraOt>0?extraOt:parsedSt.ot
+          });
+        }
+      }
+    }else if(dateHeaders.length>0){
+      // Matrix / Calendar format: Worker ID | Worker Name | 1 | 2 | 3 ... 31
+      for(const r of rows){
+        const rawId=idCol?r[idCol]:'';
+        const rawName=nameCol?r[nameCol]:'';
+        if(!String(rawId).trim() && !String(rawName).trim())continue;
+        const workerObj=findMatchedWorker(rawId,rawName);
+        const rowOt=otCol?parseOtHours(r[otCol]):0;
+        for(const dh of dateHeaders){
+          const cellVal=r[dh.header];
+          const parsedSt=normalizeAttStatus(cellVal);
+          if(parsedSt){
+            parsedExcelEntries.push({
+              rawLabel:[String(rawId||'').trim(),String(rawName||'').trim()].filter(Boolean).join(' - '),
+              worker:workerObj,
+              date:dh.date,
+              punchInfo:'Calendar Sheet',
+              status:parsedSt.status,
+              ot:parsedSt.ot>0?parsedSt.ot:rowOt
+            });
+          }
+        }
+      }
+    }else{
+      alert('এক্সেল ফাইলে Schedule Date + In/Out Punch Date অথবা তারিখের কলাম (1, 2, 3...) খুঁজে পাওয়া যায়নি।');
+      return;
+    }
+
+    if(!parsedExcelEntries.length){
+      alert('এক্সেল ফাইলে কোনো বৈধ Attendance ডেটা পাওয়া যায়নি।');
+      return;
+    }
+
+    renderExcelPreview();
+  }catch(err){
+    console.error('Excel parse error:',err);
+    alert('এক্সেল ফাইল পড়তে সমস্যা হয়েছে: '+(err.message||err));
+  }
+}
+function renderExcelPreview(){
+  const matched=parsedExcelEntries.filter(x=>x.worker);
+  const unmatched=parsedExcelEntries.filter(x=>!x.worker);
+  const pCount=matched.filter(x=>x.status==='P').length;
+  const aCount=matched.filter(x=>x.status==='A').length;
+  $('excelSummaryBanner').innerHTML=`মোট সারি: <b>${parsedExcelEntries.length}</b> — ম্যাচ হয়েছে: <b style="color:#13845b">${matched.length}</b> টি (Present: <b>${pCount}</b>, Absent/Ab: <b>${aCount}</b>), ম্যাচ হয়নি: <b style="color:#c43d4b">${unmatched.length}</b> টি। নিচে যাচাই করে <b>Save All Matched Attendance</b> চাপুন।`;
+  $('excelPreviewRows').innerHTML=parsedExcelEntries.slice(0,300).map(item=>`
+    <tr>
+      <td>${esc(item.rawLabel)}</td>
+      <td>${item.worker?`<b>${esc(item.worker.name)}</b> (${esc(item.worker.id)})`:'<span class="muted">পাওয়া যায়নি</span>'}</td>
+      <td>${item.date}</td>
+      <td class="subtle">${esc(item.punchInfo||'-')}</td>
+      <td><span class="${item.status==='P'?'st-p':(item.status==='A'?'st-a':'')}">${displayStatus(item.status)}</span></td>
+      <td>${item.ot}</td>
+      <td>${item.worker?'<span class="badge-ok">Matched</span>':'<span class="badge-warn">Not Found</span>'}</td>
+    </tr>
+  `).join('') + (parsedExcelEntries.length>300?`<tr><td colspan="7" class="subtle">... আরও ${parsedExcelEntries.length-300} টি এন্ট্রি রয়েছে।</td></tr>`:'');
+  $('excelPreviewArea').classList.remove('hidden');
+}
+async function confirmExcelImport(){
+  const matched=parsedExcelEntries.filter(x=>x.worker);
+  if(!matched.length)return alert('ম্যাচ হওয়া কোনো Worker পাওয়া যায়নি। Workers ট্যাবে Worker ID (যেমন 700274) বা নাম মিলিয়ে নিন।');
+  const btn=$('confirmExcelImportBtn');
+  btn.disabled=true;btn.textContent='Saving...';
+  try{
+    let firstMonth=null, firstWorkerId=null;
+    for(const item of matched){
+      if(!firstMonth)firstMonth=item.date.slice(0,7);
+      if(!firstWorkerId)firstWorkerId=item.worker.id;
+      let old=db.attendance.find(a=>a.workerId===item.worker.id && a.date===item.date);
+      if(old){
+        old.status=item.status;
+        old.ot=item.ot;
+      }else{
+        db.attendance.push({workerId:item.worker.id,date:item.date,status:item.status,ot:item.ot});
+      }
+    }
+    await saveDB();
+    if(firstWorkerId)$('attWorker').value=firstWorkerId;
+    if(firstMonth)$('attMonth').value=firstMonth;
+    renderDash();
+    renderAttendance();
+    if($('payWorker').value && $('payMonth').value){
+      loadELInputs();
+      adminPayroll();
+    }
+    alert(`সফলভাবে ${matched.length} টি Attendance এন্ট্রি সেভ হয়েছে!`);
+    clearExcelImport();
+  }catch(e){
+    alert('সেভ করতে সমস্যা হয়েছে: '+(e.message||e));
+  }finally{
+    btn.disabled=false;btn.textContent='Save All Matched Attendance';
+  }
+}
+function clearExcelImport(){
+  parsedExcelEntries=[];
+  if($('excelFileInput'))$('excelFileInput').value='';
+  if($('excelPreviewArea'))$('excelPreviewArea').classList.add('hidden');
+}
+async function downloadSampleExcel(){
+  try{
+    const XLSX=await loadSheetJSLib();
+    const m=$('excelDefaultMonth').value||ym;
+    const sampleWorkers=db.workers.length?db.workers:[{id:'700274',name:'ARUP - BHASKAR'},{id:'700278',name:'IMMAMUDDIN - SK'}];
+    const sheetRows=[
+      {
+        'Person Id':sampleWorkers[0].id,
+        'Person Name':sampleWorkers[0].name,
+        'Schedule Date':`01/${m.slice(5,7)}/${m.slice(0,4)}`,
+        'In Punch Date':'',
+        'Out Punch Date':'',
+        'OT Approved':'00:00'
+      },
+      {
+        'Person Id':sampleWorkers[0].id,
+        'Person Name':sampleWorkers[0].name,
+        'Schedule Date':`02/${m.slice(5,7)}/${m.slice(0,4)}`,
+        'In Punch Date':`${m}-02`,
+        'Out Punch Date':`${m}-02`,
+        'OT Approved':'00:00'
+      }
+    ];
+    const ws=XLSX.utils.json_to_sheet(sheetRows);
+    const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,ws,'data');
+    XLSX.writeFile(wb,`CLIP_Timesheet_Sample_${m}.xlsx`);
+  }catch(e){
+    alert('Sample Excel তৈরি করতে সমস্যা হয়েছে: '+(e.message||e));
+  }
+}
+
 function elKey(workerId,month){return workerId+'|'+month}
 function loadELInputs(){
   let w=db.workers.find(x=>x.id===$('payWorker').value),m=$('payMonth').value;
@@ -263,7 +651,7 @@ async function downloadSlipPDF(id,m){
   }
 }
 function resultHTML(w,r,month,previewBoxId='adminSlipPreview'){
-  return `<div class="stats"><div class="stat">P / Half / A<b>${r.p} / ${r.h} / ${r.abs}</b></div><div class="stat">Paid Days (P+Half+WO/P)<b>${r.days.toFixed(1)} দিন</b></div><div class="stat">WO / PH / Holiday / WO-P / EL<b>${r.wo} / ${r.ph} / ${r.holiday} / ${r.wop} / ${r.elAttendance}</b></div><div class="stat">Basic Wages<b>₹${r.basic.toFixed(2)}</b></div><div class="stat">Overtime (${r.ot}h)<b>₹${r.otPay.toFixed(2)}</b></div><div class="stat">Earned Leave (${r.elDays} দিন)<b>₹${r.elPay.toFixed(2)}</b></div><div class="stat">Paid Holiday (${r.ph} দিন × 2)<b>₹${r.phPay.toFixed(2)}</b></div><div class="stat">মোট Allowance<b>₹${r.allow.toFixed(2)}</b></div><div class="stat">Total Payable<b>₹${r.total.toFixed(2)}</b></div></div><h3>Allowance Breakdown</h3><div class="tablewrap"><table style="min-width:0"><thead><tr><th>Allowance</th><th>Rate</th><th>Amount</th></tr></thead><tbody>${workerRules(w).map(rule=>{let formula=rule.type==='percent'?`Daily Wage ÷ 100 × ${rule.rate} × ${r.days.toFixed(1)} দিন`:`₹${rule.rate} × ${r.days.toFixed(1)} দিন`;return `<tr><td>${esc(rule.name)}</td><td>${formula}</td><td>₹${(r.breakdown[rule.id]||0).toFixed(2)}</td></tr>`}).join('')}<tr><td>Other Monthly Allowance</td><td>নির্ধারিত</td><td>₹${r.otherAllow.toFixed(2)}</td></tr><tr><td>Earned Leave</td><td>${r.elDays} দিন × ₹${r.elRate}/দিন</td><td>₹${r.elPay.toFixed(2)}</td></tr><tr><td>Amount of Holiday (PH)</td><td>${r.ph} দিন × (2 × ₹${w.rate})</td><td>₹${r.phPay.toFixed(2)}</td></tr></tbody></table></div><p class="subtle">মাস: ${month} • Present = ১ দিন, Half Day = ০.৫ দিন। সব Allowance হাজিরা-দিন অনুযায়ী হিসাব করা হয়েছে; EL ও PH (১ PH = ২ × Daily Wage) আলাদাভাবে Wage Slip-এ যুক্ত হয়েছে।</p><div class="actions" style="margin-top:10px"><button class="secondary" onclick="toggleSlipPreview('${previewBoxId}','${js(w.id)}','${month}')">View Wage Slip</button><button class="green" onclick="downloadSlipPDF('${js(w.id)}','${month}')">Download PDF</button><button class="secondary" onclick="printSlip('${js(w.id)}','${month}')">Print</button></div><div id="${previewBoxId}" class="slip-preview-box hidden"></div>`;
+  return `<div class="stats"><div class="stat">P / Half / Ab<b>${r.p} / ${r.h} / ${r.abs}</b></div><div class="stat">Paid Days (P+Half+WO/P)<b>${r.days.toFixed(1)} দিন</b></div><div class="stat">WO / PH / Holiday / WO-P / EL<b>${r.wo} / ${r.ph} / ${r.holiday} / ${r.wop} / ${r.elAttendance}</b></div><div class="stat">Basic Wages<b>₹${r.basic.toFixed(2)}</b></div><div class="stat">Overtime (${r.ot}h)<b>₹${r.otPay.toFixed(2)}</b></div><div class="stat">Earned Leave (${r.elDays} দিন)<b>₹${r.elPay.toFixed(2)}</b></div><div class="stat">Paid Holiday (${r.ph} দিন × 2)<b>₹${r.phPay.toFixed(2)}</b></div><div class="stat">মোট Allowance<b>₹${r.allow.toFixed(2)}</b></div><div class="stat">Total Payable<b>₹${r.total.toFixed(2)}</b></div></div><h3>Allowance Breakdown</h3><div class="tablewrap"><table style="min-width:0"><thead><tr><th>Allowance</th><th>Rate</th><th>Amount</th></tr></thead><tbody>${workerRules(w).map(rule=>{let formula=rule.type==='percent'?`Daily Wage ÷ 100 × ${rule.rate} × ${r.days.toFixed(1)} দিন`:`₹${rule.rate} × ${r.days.toFixed(1)} দিন`;return `<tr><td>${esc(rule.name)}</td><td>${formula}</td><td>₹${(r.breakdown[rule.id]||0).toFixed(2)}</td></tr>`}).join('')}<tr><td>Other Monthly Allowance</td><td>নির্ধারিত</td><td>₹${r.otherAllow.toFixed(2)}</td></tr><tr><td>Earned Leave</td><td>${r.elDays} দিন × ₹${r.elRate}/দিন</td><td>₹${r.elPay.toFixed(2)}</td></tr><tr><td>Amount of Holiday (PH)</td><td>${r.ph} দিন × (2 × ₹${w.rate})</td><td>₹${r.phPay.toFixed(2)}</td></tr></tbody></table></div><p class="subtle">মাস: ${month} • Present = ১ দিন, Half Day = ০.৫ দিন। সব Allowance হাজিরা-দিন অনুযায়ী হিসাব করা হয়েছে; EL ও PH (১ PH = ২ × Daily Wage) আলাদাভাবে Wage Slip-এ যুক্ত হয়েছে।</p><div class="actions" style="margin-top:10px"><button class="secondary" onclick="toggleSlipPreview('${previewBoxId}','${js(w.id)}','${month}')">View Wage Slip</button><button class="green" onclick="downloadSlipPDF('${js(w.id)}','${month}')">Download PDF</button><button class="secondary" onclick="printSlip('${js(w.id)}','${month}')">Print</button></div><div id="${previewBoxId}" class="slip-preview-box hidden"></div>`;
 }
 function adminPayroll(){let w=db.workers.find(x=>x.id===$('payWorker').value),m=$('payMonth').value;if(!w||!m)return alert('Worker ও Month নির্বাচন করুন।');let r=calc(w,m);$('payResult').innerHTML=resultHTML(w,r,m,'adminSlipPreview');renderSlipEditor(w,r,m);updateSlipTotals()}
 function calculateAndFill(){
@@ -309,7 +697,7 @@ function renderSlipEditor(w,r,m){
   }).join('')+`<div class="field"><label>Contractor Name</label><input id="sm_contractor" value="${esc(db.slipMeta.contractor)}"></div><div class="field"><label>Contractor Address</label><input id="sm_contractorAddress" value="${esc(db.slipMeta.contractorAddress)}"></div><div class="field"><label>Site Office</label><input id="sm_siteOffice" value="${esc(db.slipMeta.siteOffice)}"></div><div class="field"><label>Nature & Location of Work</label><input id="sm_nature" value="${esc(db.slipMeta.nature)}"></div>`;
 }
 function saveSlipEdits(){let w=db.workers.find(x=>x.id===$('payWorker').value),m=$('payMonth').value;if(!w||!m)return alert('Worker ও Month নির্বাচন করুন।');let obj={};for(let [id] of slipFields){let v=Number($('se_'+id).value);if(!Number.isFinite(v)||v<0)return alert('সব Amount শূন্য বা তার বেশি দিন।');obj[id]=v}db.slipEdits[slipKey(w.id,m)]=obj;db.slipMeta={contractor:$('sm_contractor').value,contractorAddress:$('sm_contractorAddress').value,siteOffice:$('sm_siteOffice').value,nature:$('sm_nature').value};saveDB();alert('Wage Slip-এর সব পরিবর্তন সংরক্ষণ হয়েছে।');adminPayroll()}
-function workerPayroll(){if(!current||current.role!=='worker')return;let w=worker(),m=$('workerMonth').value||ym,r=calc(w,m);$('workerResult').innerHTML=resultHTML(w,r,m,'workerSlipPreview');$('myAttRows').innerHTML=db.attendance.filter(a=>a.workerId===w.id&&a.date.startsWith(m)).sort((a,b)=>a.date.localeCompare(b.date)).map(a=>`<tr><td>${a.date}</td><td>${a.status}</td><td>${a.ot}</td></tr>`).join('')}
+function workerPayroll(){if(!current||current.role!=='worker')return;let w=worker(),m=$('workerMonth').value||ym,r=calc(w,m);$('workerResult').innerHTML=resultHTML(w,r,m,'workerSlipPreview');$('myAttRows').innerHTML=db.attendance.filter(a=>a.workerId===w.id&&a.date.startsWith(m)).sort((a,b)=>a.date.localeCompare(b.date)).map(a=>`<tr><td>${a.date}</td><td>${displayStatus(a.status)}</td><td>${a.ot}</td></tr>`).join('')}
 function printSlip(id,m){
   const slip=getSlipValues(id,m);
   if(!slip)return;
