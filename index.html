@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Worker & Admin Portal - v20261130-0815</title>
+<meta charset="UTF-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Worker & Admin Portal - v20261201-1004</title>
 <style>
-:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#68758b;--brand:#2457d6;--line:#e4e9f2;--green:#13845b;--red:#c43d4b}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,'Noto Sans Bengali',sans-serif;color:var(--ink)}header{background:#14264b;color:#fff;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}header h1{font-size:19px;margin:0}header small{opacity:.8}.wrap{max-width:1100px;margin:24px auto;padding:0 14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px #1b31500a}.login{max-width:430px;margin:7vh auto}.row{display:flex;gap:12px;flex-wrap:wrap}.field{flex:1;min-width:150px;margin:8px 0}label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}input,select{width:100%;padding:11px;border:1px solid #ccd5e3;border-radius:9px;background:#fff;font-size:15px;color:var(--ink)}button{border:0;border-radius:9px;padding:11px 15px;background:var(--brand);color:white;font-weight:600;cursor:pointer}button.secondary{background:#e9eef9;color:#24427f}button.danger{background:#b93646}button.green{background:var(--green)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#e7edf8;color:#234078}.tabs button.active{background:var(--brand);color:#fff}.hidden{display:none!important}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{padding:14px;background:#f6f8fc;border-radius:11px}.stat b{font-size:22px;display:block;margin-top:5px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}th{background:#f6f8fc;color:#526078}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#e9efff;color:#234da8;font-size:12px}.actions{display:flex;gap:7px;flex-wrap:wrap}.notice{background:#fff7df;border:1px solid #f0dfaa;padding:12px;border-radius:10px;color:#70591b;font-size:13px;line-height:1.5}.right{display:flex;justify-content:flex-end}.section-title{margin:0 0 12px;font-size:18px}.subtle{font-size:12px;color:var(--muted)}
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#68758b;--brand:#2457d6;--line:#e4e9f2;--green:#13845b;--red:#c43d4b}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,'Noto Sans Bengali',sans-serif;color:var(--ink)}header{background:#14264b;color:#fff;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}header h1{font-size:19px;margin:0}header small{opacity:.8}.wrap{max-width:1100px;margin:24px auto;padding:0 14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px #1b31500a}.login{max-width:430px;margin:7vh auto}.row{display:flex;gap:12px;flex-wrap:wrap}.field{flex:1;min-width:150px;margin:8px 0}label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}input,select,textarea{width:100%;padding:11px;border:1px solid #ccd5e3;border-radius:9px;background:#fff;font-size:15px;color:var(--ink)}button{border:0;border-radius:9px;padding:11px 15px;background:var(--brand);color:white;font-weight:600;cursor:pointer}button.secondary{background:#e9eef9;color:#24427f}button.danger{background:#b93646}button.green{background:var(--green)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#e7edf8;color:#234078}.tabs button.active{background:var(--brand);color:#fff}.hidden{display:none!important}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{padding:14px;background:#f6f8fc;border-radius:11px}.stat b{font-size:22px;display:block;margin-top:5px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}th{background:#f6f8fc;color:#526078}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#e9efff;color:#234da8;font-size:12px}.actions{display:flex;gap:7px;flex-wrap:wrap}.notice{background:#fff7df;border:1px solid #f0dfaa;padding:12px;border-radius:10px;color:#70591b;font-size:13px;line-height:1.5}.right{display:flex;justify-content:flex-end}.section-title{margin:0 0 12px;font-size:18px}.subtle{font-size:12px;color:var(--muted)}
 .slip-preview-box{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .slip-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;justify-content:space-between}
 .slip-sheet{width:100%;overflow-x:auto}
@@ -17,23 +17,59 @@ table.slip .section{font-weight:bold;text-align:center;font-size:13px;background
 table.slip .net{font-size:17px;font-weight:bold;text-align:center}
 table.slip .signature{height:52px;text-align:center;vertical-align:bottom!important;font-weight:bold;font-size:13px}
 table.slip tr.meta td:first-child{width:32%;font-weight:bold}
+.code-box{font-family:monospace;font-size:12px;background:#f6f8fc;border:1px solid #ccd5e3;border-radius:9px;padding:10px;word-break:break-all}
+.bookmark-btn{display:inline-block;padding:10px 14px;background:#13845b;color:#fff;text-decoration:none;border-radius:9px;font-weight:600;font-size:14px}
 @media(max-width:600px){header{align-items:flex-start;flex-direction:column}.wrap{margin:14px auto}.card{padding:14px}}
 </style></head><body>
-<header><div><h1>Worker & Admin Portal</h1><small>Attendance • Wages • Allowances</small></div><div id="topUser" class="subtle"></div></header>
+<header><div><h1>Worker & Admin Portal</h1><small>Attendance • Wages • Allowances • CLIP Sync</small></div><div id="topUser" class="subtle"></div></header>
 <div class="wrap">
 <section id="loginView" class="card login"><h2 style="margin-top:0">লগইন করুন</h2><div class="field"><label>লগইন ধরন</label><select id="role"><option value="worker">Worker Login</option><option value="admin">Admin Login</option></select></div><div class="field"><label>Worker ID / Admin Username</label><input id="username" placeholder="Worker ID অথবা admin"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="পাসওয়ার্ড"></div><button id="loginBtn" type="button" style="width:100%;margin-top:8px">Login</button><p id="loginError" style="color:var(--red);font-size:13px"></p></section>
 <section id="appView" class="hidden"><div class="right" style="margin-bottom:12px"><button class="secondary" onclick="logout()">Logout</button></div><div id="adminPanel" class="hidden">
-<div class="tabs"><button class="active" onclick="showTab('dashboard',this)">Dashboard</button><button onclick="showTab('workers',this)">Workers</button><button onclick="showTab('attendance',this)">Attendance</button><button onclick="showTab('payroll',this)">Wages & Allowances</button><button onclick="showTab('settings',this)">Settings</button></div>
+<div class="tabs"><button class="active" onclick="showTab('dashboard',this)">Dashboard</button><button onclick="showTab('workers',this)">Workers</button><button onclick="showTab('attendance',this)">Attendance</button><button onclick="showTab('payroll',this)">Wages & Allowances</button><button onclick="showTab('clipSync',this)">CLIP Timesheet Sync</button><button onclick="showTab('settings',this)">Settings</button></div>
 <div id="dashboard" class="tab card"><h2 class="section-title">Admin Dashboard</h2><div class="stats" id="dashStats"></div></div>
 <div id="workers" class="tab card hidden"><h2 class="section-title">Worker Management</h2><input type="hidden" id="editId"><div class="row"><div class="field"><label>Worker ID</label><input id="wId" placeholder="W001"></div><div class="field"><label>Worker Name</label><input id="wName" placeholder="Worker name"></div><div class="field"><label>Password</label><input id="wPass" placeholder="কমপক্ষে 6 অক্ষর"></div></div><div class="row"><div class="field"><label>Daily Wage (₹)</label><input id="wRate" type="number" min="0" value="500"></div><div class="field"><label>Overtime Rate / Hour (₹)</label><input id="wOT" type="number" min="0" value="60"></div><div class="field"><label>Other Monthly Allowance (₹)</label><input id="wAllow" type="number" min="0" value="0"></div></div><div class="actions"><button onclick="saveWorker()">Save Worker</button><button class="secondary" onclick="clearWorkerForm()">Clear</button></div><div class="tablewrap" style="margin-top:16px"><table><thead><tr><th>ID</th><th>Name</th><th>Daily Wage</th><th>Allowance</th><th>Action</th></tr></thead><tbody id="workerRows"></tbody></table></div></div>
 <div id="attendance" class="tab card hidden"><h2 class="section-title">Monthly Attendance Entry</h2><div class="row"><div class="field"><label>Worker</label><select id="attWorker" onchange="renderAttendance()"></select></div><div class="field"><label>Month</label><input id="attMonth" type="month" onchange="renderAttendance()"></div></div><div class="row"><div class="field"><label>Date</label><input id="attDate" type="date"></div><div class="field"><label>Status</label><select id="attStatus"><option value="P">Present (P)</option><option value="A">Absent (A)</option><option value="H">Half Day (H)</option><option value="WO">Weekly Off (WO)</option><option value="PH">Paid Holiday (PH)</option><option value="HOL">Holiday (H)</option><option value="WOP">Weekly Off Present (WO/P)</option><option value="EL">Earned Leave (EL)</option></select></div><div class="field"><label>Overtime Hours</label><input id="attOT" type="number" min="0" step="0.5" value="0"></div></div><button onclick="saveAttendance()">Save Attendance</button><div class="tablewrap" style="margin-top:16px"><table><thead><tr><th>Date</th><th>Worker</th><th>Status</th><th>OT Hours</th><th>Action</th></tr></thead><tbody id="attRows"></tbody></table></div></div>
 <div id="payroll" class="tab card hidden"><h2 class="section-title">Wages & Allowances Calculation</h2><div class="row"><div class="field"><label>Worker</label><select id="payWorker" onchange="loadELInputs();adminPayroll()"></select></div><div class="field"><label>Month</label><input id="payMonth" type="month" onchange="loadELInputs();adminPayroll()"></div></div><div class="row"><div class="field"><label>Earned Leave Days (EL)</label><input id="elDays" type="number" min="0" step="0.5" value="0"></div><div class="field"><label>EL Rate / Day (₹) — default Daily Wage</label><input id="elRate" type="number" min="0" step="0.01" value="0"></div></div><div class="actions"><button class="green" onclick="saveELDetails()">Save EL Details</button><button onclick="calculateAndFill()">Calculate</button><button class="secondary" onclick="loadWorkerAllowanceEditor()">Edit This Worker Allowances</button></div><div id="workerAllowanceEditor" class="card hidden" style="margin-top:14px;background:#f8faff"><h3 class="section-title">Selected Worker-এর আলাদা Allowance Rate</h3><p class="subtle">এখানে পরিবর্তন করলে শুধু নির্বাচিত Worker-এর জন্য প্রযোজ্য হবে। Global Settings অপরিবর্তিত থাকবে।</p><div class="tablewrap"><table style="min-width:600px"><thead><tr><th>Allowance</th><th>Type</th><th>Rate</th></tr></thead><tbody id="workerAllowanceRows"></tbody></table></div><div class="actions" style="margin-top:12px"><button class="green" onclick="saveWorkerAllowanceOverrides()">Save Worker Allowances</button><button class="secondary" onclick="resetWorkerAllowanceOverrides()">Use Global Rates</button></div></div><div class="notice" style="margin-top:12px">সব Allowance হাজিরার দিন (P, Half Day, WO/P) × নির্ধারিত দৈনিক Rate অনুযায়ী হবে। P, WO/P = ১ দিন; Half Day = ০.৫ দিন; A, WO, Holiday = ০ দিন। Attendance-এ EL সিলেক্ট করলে আলাদাভাবে Earned Leave Days ও Amount-এ বসবে এবং PH সিলেক্ট করলে শুধুমাত্র Amount of Holiday-তে PH-এর টাকা (১ PH = ২ × Daily Wage) বসবে (হাজিরার দিনে যোগ হবে না)। Performance ₹38 + Washing ₹10 + Attd. ₹12 + Cycle ₹20 + Education ₹20 + Special ₹23 প্রতি হাজিরার দিন। Room = Daily Wage ÷ 100 × 5 × হাজিরার দিন।</div><div id="payResult" style="margin-top:16px"></div><div id="slipEditor" class="card" style="margin-top:16px;background:#f8faff"><h3 class="section-title">Wage Slip-এর সব তথ্য ও Amount Edit করুন</h3><p class="subtle">Worker ও Month নির্বাচন করে Calculate চাপুন। নিচের যেকোনো নাম/টাকা পরিবর্তন করে Save করলে শুধু ওই Worker ও মাসের জন্য সংরক্ষিত হবে এবং Payslip-এ দেখাবে।</p><div id="slipEditFields" class="row"></div><div id="slipTotals" class="stats" style="margin:12px 0"></div><div class="actions"><button class="green" onclick="saveSlipEdits()">Save Wage Slip Changes</button><button class="secondary" onclick="adminPayroll()">Reset Unsaved Changes</button></div></div></div>
+
+<div id="clipSync" class="tab card hidden">
+  <h2 class="section-title">CLIP Portal (clip.utclconnect.com) Timesheet Auto-Fill</h2>
+  <div class="notice" style="margin-bottom:14px">
+    <b>কীভাবে কাজ করবে:</b> নিরাপত্তাজনিত কারণে থার্ড-পার্টি ওয়েবসাইটে (<code>clip.utclconnect.com</code>) সরাসরি ব্যাকগ্রাউন্ড থেকে লগইন করা যায় না। নিচের ৩টি সহজ ধাপে আপনি ১ ক্লিকেই Timesheet-এ সব Attendance বসাতে পারবেন:
+  </div>
+  <div class="row">
+    <div class="field"><label>Month নির্বাচন করুন</label><input id="clipMonth" type="month" onchange="prepareClipSync()"></div>
+    <div class="field"><label>Worker ফিল্টার (ঐচ্ছিক)</label><select id="clipWorkerFilter" onchange="prepareClipSync()"><option value="ALL">সব Worker (All Workers)</option></select></div>
+  </div>
+  <div class="actions" style="margin:10px 0 16px">
+    <button class="green" onclick="copyClipPayload()">1. Copy Attendance Data for CLIP</button>
+    <a href="https://clip.utclconnect.com" target="_blank" rel="noopener noreferrer"><button type="button" class="secondary">2. Open clip.utclconnect.com (Login as Contractor)</button></a>
+    <button type="button" class="secondary" onclick="exportClipCSV()">Download CSV Backup</button>
+  </div>
+  <div class="card" style="background:#f8faff;margin-bottom:14px">
+    <h3 class="section-title">3. CLIP Timesheet পেজে ১-ক্লিক Auto-Fill করার উপায়</h3>
+    <p class="subtle" style="font-size:13px;line-height:1.6">
+      <b>পদ্ধতি A (সবচেয়ে সহজ — Bookmarklet):</b> নিচের সবুজ বাটনটি ড্র্যাগ করে আপনার ব্রাউজারের <b>Bookmarks Bar</b>-এ ছেড়ে দিন (একবার সেভ করলেই হবে)। এরপর <code>clip.utclconnect.com</code>-এ Contractor হিসেবে লগইন করে <b>Timesheet</b> পেজ খুলুন এবং বুকমার্ক থেকে <b>Auto-Fill CLIP Timesheet</b>-এ ক্লিক করুন—কপি করা ডেটা অটোমেটিক বসে যাবে।
+    </p>
+    <div class="actions" style="margin:10px 0">
+      <a id="clipBookmarkletLink" class="bookmark-btn" href="#">Auto-Fill CLIP Timesheet</a>
+      <button type="button" class="secondary" onclick="copyConsoleScript()">Copy Console Auto-Fill Script (পদ্ধতি B)</button>
+    </div>
+    <p class="subtle" style="font-size:12px">
+      <b>পদ্ধতি B (Console):</b> বুকমার্ক কাজ না করলে CLIP-এর Timesheet পেজে গিয়ে <code>F12</code> চাপুন &rarr; <b>Console</b> ট্যাবে যান &rarr; উপরের "Copy Console Auto-Fill Script" বাটনে কপি করা কোড পেস্ট করে <code>Enter</code> চাপুন।
+    </p>
+  </div>
+  <div class="field">
+    <label>CLIP Sync Preview (মোট এন্ট্রি: <span id="clipEntryCount">0</span>)</label>
+    <textarea id="clipPreviewBox" rows="6" readonly class="code-box"></textarea>
+  </div>
+</div>
+
 <div id="settings" class="tab card hidden"><h2 class="section-title">Admin Settings</h2><div class="field"><label>New Admin Password</label><input id="newAdminPass" type="password"></div><button onclick="changeAdminPass()">Change Admin Password</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3 class="section-title">Allowance Calculation Settings</h3><p class="subtle">এখান থেকে যেকোনো সময় Allowance-এর হিসাবের ধরন ও Rate পরিবর্তন করতে পারবেন। Fixed Rate হলে হাজিরার দিন × Rate। Percentage হলে Daily Wage × Percentage ÷ 100 × হাজিরার দিন।</p><div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Allowance</th><th>Calculation Type</th><th>Rate / Value</th></tr></thead><tbody id="allowanceSettingsRows"></tbody></table></div><button class="green" style="margin-top:12px" onclick="saveAllowanceSettings()">Save Allowance Settings</button><p class="subtle">পরিবর্তন Save করলে Admin Payroll, Worker Dashboard এবং পরবর্তী Payslip-এ নতুন হিসাব প্রযোজ্য হবে।</p><p class="subtle">সব তথ্য Firebase Cloud Database-এ সংরক্ষিত হবে।</p></div>
 </div>
 <div id="workerPanel" class="hidden"><div class="card"><h2 class="section-title" id="workerWelcome">Worker Dashboard</h2><div class="row"><div class="field"><label>Month</label><input id="workerMonth" type="month"></div><div class="field" style="align-self:end"><button onclick="workerPayroll()">View Monthly Details</button></div></div><div id="workerResult"></div></div><div class="card"><h3 class="section-title">My Attendance</h3><div class="tablewrap"><table><thead><tr><th>Date</th><th>Status</th><th>OT Hours</th></tr></thead><tbody id="myAttRows"></tbody></table></div></div></div>
 </section><p class="subtle" style="text-align:center">Worker & Admin Portal • Firebase Admin Cloud Sync</p></div>
 <script>
-const KEY='worker_admin_portal_v1';let db=JSON.parse(localStorage.getItem(KEY)||'null');if(!db){db={adminPass:'admin123',workers:[],attendance:[]};localStorage.setItem(KEY,JSON.stringify(db))}db.adminPass='admin123';localStorage.setItem(KEY,JSON.stringify(db));if(!Array.isArray(db.allowanceRules)){db.allowanceRules=[{id:'performance',name:'Performance Allowance',type:'fixed',rate:38},{id:'washing',name:'Washing Allow.',type:'fixed',rate:10},{id:'attendance',name:'Attd. Allow.',type:'fixed',rate:12},{id:'cycle',name:'Cycle Allow.',type:'fixed',rate:20},{id:'room',name:'Room',type:'percent',rate:5},{id:'education',name:'Education Allow.',type:'fixed',rate:20},{id:'special',name:'Special Allow.',type:'fixed',rate:23}];localStorage.setItem(KEY,JSON.stringify(db))}if(!db.elRecords)db.elRecords={};if(!db.slipEdits)db.slipEdits={};if(!db.slipMeta)db.slipMeta={contractor:'M/S Habibur Hossain',contractorAddress:'Vill- Dakshinpara, P.O.- Gankar, Dist- Murshidabad, Pin- 742227',siteOffice:'Sonar Bangla Cement Works, Vill- Dhalo, P.O.- Gankar, P.S.- Raghunathganj, Dist- Murshidabad, State- West Bengal, Pin- 742227',nature:'Semi-Skilled at Sonar Bangla Cement'};let current=null;const $=id=>document.getElementById(id);const today=new Date();const ym=today.toISOString().slice(0,7);$('attMonth').value=ym;$('payMonth').value=ym;$('workerMonth').value=ym;$('attDate').value=today.toISOString().slice(0,10);
+const KEY='worker_admin_portal_v1';let db=JSON.parse(localStorage.getItem(KEY)||'null');if(!db){db={adminPass:'admin123',workers:[],attendance:[]};localStorage.setItem(KEY,JSON.stringify(db))}db.adminPass='admin123';localStorage.setItem(KEY,JSON.stringify(db));if(!Array.isArray(db.allowanceRules)){db.allowanceRules=[{id:'performance',name:'Performance Allowance',type:'fixed',rate:38},{id:'washing',name:'Washing Allow.',type:'fixed',rate:10},{id:'attendance',name:'Attd. Allow.',type:'fixed',rate:12},{id:'cycle',name:'Cycle Allow.',type:'fixed',rate:20},{id:'room',name:'Room',type:'percent',rate:5},{id:'education',name:'Education Allow.',type:'fixed',rate:20},{id:'special',name:'Special Allow.',type:'fixed',rate:23}];localStorage.setItem(KEY,JSON.stringify(db))}if(!db.elRecords)db.elRecords={};if(!db.slipEdits)db.slipEdits={};if(!db.slipMeta)db.slipMeta={contractor:'M/S Habibur Hossain',contractorAddress:'Vill- Dakshinpara, P.O.- Gankar, Dist- Murshidabad, Pin- 742227',siteOffice:'Sonar Bangla Cement Works, Vill- Dhalo, P.O.- Gankar, P.S.- Raghunathganj, Dist- Murshidabad, State- West Bengal, Pin- 742227',nature:'Semi-Skilled at Sonar Bangla Cement'};let current=null;const $=id=>document.getElementById(id);const today=new Date();const ym=today.toISOString().slice(0,7);$('attMonth').value=ym;$('payMonth').value=ym;$('workerMonth').value=ym;if($('clipMonth'))$('clipMonth').value=ym;$('attDate').value=today.toISOString().slice(0,10);
 function saveDB(){localStorage.setItem(KEY,JSON.stringify(db));if(window.firebaseBridge?.isAdmin)return window.firebaseBridge.save(db).catch(e=>{console.error('Cloud save failed',e);alert('Cloud Sync ব্যর্থ হয়েছে: '+(e.message||e));throw e;});return Promise.resolve();}
 window.setCloudDatabase=function(database){db=database;localStorage.setItem(KEY,JSON.stringify(db));if(current?.role==='admin')refreshAdmin();else if(current?.role==='worker')workerPayroll();};async function login(){let role=$('role').value,u=$('username').value.trim(),p=$('password').value;try{
  if(!window.firebaseBridge) throw new Error('Firebase চালু হয়নি। পেজটি HTTPS থেকে খুলুন।');
@@ -47,8 +83,8 @@ window.setCloudDatabase=function(database){db=database;localStorage.setItem(KEY,
    const result=await window.firebaseBridge.signInWorker(u,p);
    db=result.database;current={role:'worker',id:result.workerId};openApp();
  }else throw new Error('লগইন তথ্য সঠিক নয়।');
- }catch(e){$('loginError').textContent=e.message||'লগইন ব্যর্থ হয়েছে।';}}function openApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('topUser').textContent=current.role==='admin'?'Admin':'Worker: '+current.id;if(current.role==='admin'){$('adminPanel').classList.remove('hidden');$('workerPanel').classList.add('hidden');refreshAdmin()}else{$('workerPanel').classList.remove('hidden');$('adminPanel').classList.add('hidden');$('workerWelcome').textContent='স্বাগতম, '+worker().name;workerPayroll()}}async function logout(){if(window.firebaseBridge)await window.firebaseBridge.signOut().catch(console.error);current=null;$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');$('password').value='';$('loginError').textContent='';$('topUser').textContent=''}function showTab(id,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(id==='workers')renderWorkers();if(id==='attendance')renderAttendance();if(id==='dashboard')renderDash();if(id==='settings')renderAllowanceSettings()}
-function worker(){return db.workers.find(w=>w.id===current.id)}function refreshAdmin(){renderDash();renderWorkers();fillSelects();renderAttendance()}function renderDash(){$('dashStats').innerHTML=`<div class="stat">Total Workers<b>${db.workers.length}</b></div><div class="stat">Attendance Entries<b>${db.attendance.length}</b></div><div class="stat">This Month<b>${db.attendance.filter(a=>a.date.startsWith(ym)).length}</b></div>`}function clearWorkerForm(){['editId','wId','wName','wPass'].forEach(x=>$(x).value='');$('wRate').value=500;$('wOT').value=60;$('wAllow').value=0}async function saveWorker(){let id=$('wId').value.trim(),name=$('wName').value.trim(),pass=$('wPass').value.trim();if(!id||!name)return alert('Worker ID এবং নাম লিখুন।');let old=db.workers.find(w=>w.id===id);if(old&&$('editId').value!==id)return alert('এই Worker ID আগে ব্যবহার হয়েছে।');let data={...(old||{}),id,name,rate:+$('wRate').value||0,otRate:+$('wOT').value||0,allow:+$('wAllow').value||0};try{let linked=await window.firebaseBridge.workerAccountLinked(id);if(!linked){if(!pass)return alert('এই Worker-এর Firebase account এখনো যুক্ত হয়নি। Password দিন অথবা Firebase Console-এ আগের account-এর UID যুক্ত করুন।');await window.firebaseBridge.createWorkerAccount(data,pass);}if($('editId').value){db.workers=db.workers.map(w=>w.id===id?data:w)}else db.workers.push(data);await saveDB();clearWorkerForm();refreshAdmin();alert('Worker তথ্য Cloud-এ Save করা হয়েছে। Worker account যুক্ত থাকলে তার Dashboard-ও প্রকাশিত হবে।')}catch(e){alert('Worker সংরক্ষণ হয়নি: '+(e.message||e));}}function renderWorkers(){$('workerRows').innerHTML=db.workers.map(w=>`<tr><td>${esc(w.id)}</td><td>${esc(w.name)}</td><td>₹${w.rate}</td><td>₹${w.allow}</td><td><div class="actions"><button class="secondary" onclick="editWorker('${js(w.id)}')">Edit</button><button class="danger" onclick="deleteWorker('${js(w.id)}')">Delete</button></div></td></tr>`).join('')}function editWorker(id){let w=db.workers.find(x=>x.id===id);$('editId').value=w.id;$('wId').value=w.id;$('wName').value=w.name;$('wPass').value='';$('wRate').value=w.rate;$('wOT').value=w.otRate;$('wAllow').value=w.allow;window.scrollTo(0,0)}function deleteWorker(id){if(confirm('এই Worker মুছে ফেলবেন?')){db.workers=db.workers.filter(w=>w.id!==id);db.attendance=db.attendance.filter(a=>a.workerId!==id);saveDB();refreshAdmin()}}
+ }catch(e){$('loginError').textContent=e.message||'লগইন ব্যর্থ হয়েছে।';}}function openApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('topUser').textContent=current.role==='admin'?'Admin':'Worker: '+current.id;if(current.role==='admin'){$('adminPanel').classList.remove('hidden');$('workerPanel').classList.add('hidden');refreshAdmin()}else{$('workerPanel').classList.remove('hidden');$('adminPanel').classList.add('hidden');$('workerWelcome').textContent='স্বাগতম, '+worker().name;workerPayroll()}}async function logout(){if(window.firebaseBridge)await window.firebaseBridge.signOut().catch(console.error);current=null;$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');$('password').value='';$('loginError').textContent='';$('topUser').textContent=''}function showTab(id,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(id==='workers')renderWorkers();if(id==='attendance')renderAttendance();if(id==='dashboard')renderDash();if(id==='settings')renderAllowanceSettings();if(id==='clipSync')prepareClipSync();}
+function worker(){return db.workers.find(w=>w.id===current.id)}function refreshAdmin(){renderDash();renderWorkers();fillSelects();renderAttendance();if($('clipSync')&&!$('clipSync').classList.contains('hidden'))prepareClipSync();}function renderDash(){$('dashStats').innerHTML=`<div class="stat">Total Workers<b>${db.workers.length}</b></div><div class="stat">Attendance Entries<b>${db.attendance.length}</b></div><div class="stat">This Month<b>${db.attendance.filter(a=>a.date.startsWith(ym)).length}</b></div>`}function clearWorkerForm(){['editId','wId','wName','wPass'].forEach(x=>$(x).value='');$('wRate').value=500;$('wOT').value=60;$('wAllow').value=0}async function saveWorker(){let id=$('wId').value.trim(),name=$('wName').value.trim(),pass=$('wPass').value.trim();if(!id||!name)return alert('Worker ID এবং নাম লিখুন।');let old=db.workers.find(w=>w.id===id);if(old&&$('editId').value!==id)return alert('এই Worker ID আগে ব্যবহার হয়েছে।');let data={...(old||{}),id,name,rate:+$('wRate').value||0,otRate:+$('wOT').value||0,allow:+$('wAllow').value||0};try{let linked=await window.firebaseBridge.workerAccountLinked(id);if(!linked){if(!pass)return alert('এই Worker-এর Firebase account এখনো যুক্ত হয়নি। Password দিন অথবা Firebase Console-এ আগের account-এর UID যুক্ত করুন।');await window.firebaseBridge.createWorkerAccount(data,pass);}if($('editId').value){db.workers=db.workers.map(w=>w.id===id?data:w)}else db.workers.push(data);await saveDB();clearWorkerForm();refreshAdmin();alert('Worker তথ্য Cloud-এ Save করা হয়েছে। Worker account যুক্ত থাকলে তার Dashboard-ও প্রকাশিত হবে।')}catch(e){alert('Worker সংরক্ষণ হয়নি: '+(e.message||e));}}function renderWorkers(){$('workerRows').innerHTML=db.workers.map(w=>`<tr><td>${esc(w.id)}</td><td>${esc(w.name)}</td><td>₹${w.rate}</td><td>₹${w.allow}</td><td><div class="actions"><button class="secondary" onclick="editWorker('${js(w.id)}')">Edit</button><button class="danger" onclick="deleteWorker('${js(w.id)}')">Delete</button></div></td></tr>`).join('')}function editWorker(id){let w=db.workers.find(x=>x.id===id);$('editId').value=w.id;$('wId').value=w.id;$('wName').value=w.name;$('wPass').value='';$('wRate').value=w.rate;$('wOT').value=w.otRate;$('wAllow').value=w.allow;window.scrollTo(0,0)}function deleteWorker(id){if(confirm('এই Worker মুছে ফেলবেন?')){db.workers=db.workers.filter(w=>w.id!==id);db.attendance=db.attendance.filter(a=>a.workerId!==id);saveDB();refreshAdmin()}}
 function fillSelects(){
   ['attWorker','payWorker'].forEach(id=>{
     const el=$(id);
@@ -58,6 +94,14 @@ function fillSelects(){
       el.value=prevVal;
     }
   });
+  const clipEl=$('clipWorkerFilter');
+  if(clipEl){
+    const prevClip=clipEl.value;
+    clipEl.innerHTML=`<option value="ALL">সব Worker (All Workers)</option>`+db.workers.map(w=>`<option value="${esc(w.id)}">${esc(w.name)} (${esc(w.id)})</option>`).join('');
+    if(prevClip && (prevClip==='ALL' || db.workers.some(w=>w.id===prevClip))){
+      clipEl.value=prevClip;
+    }
+  }
   loadELInputs();
 }
 async function saveAttendance(){
@@ -274,6 +318,124 @@ function printSlip(id,m){
   win.document.write(buildPrintableDocumentHtml(slip,true));
   win.document.close();
 }
+
+/* CLIP Timesheet Sync Helpers */
+function getClipRows(){
+  const m=$('clipMonth')?.value||ym;
+  const wf=$('clipWorkerFilter')?.value||'ALL';
+  return db.attendance
+    .filter(a=>a.date.startsWith(m) && (wf==='ALL' || a.workerId===wf))
+    .sort((a,b)=>a.workerId.localeCompare(b.workerId)||a.date.localeCompare(b.date))
+    .map(a=>{
+      const w=db.workers.find(x=>x.id===a.workerId);
+      return {
+        workerId:a.workerId,
+        workerName:w?.name||a.workerId,
+        date:a.date,
+        day:Number(a.date.slice(8,10)),
+        status:a.status,
+        ot:Number(a.ot)||0
+      };
+    });
+}
+function buildClipAutoFillCode(payloadJson){
+  return `(async function(){
+  let raw=${payloadJson};
+  try{
+    if(!raw||!raw.entries||!raw.entries.length){
+      const clipText=await navigator.clipboard.readText();
+      raw=JSON.parse(clipText);
+    }
+  }catch(e){}
+  if(!raw||!Array.isArray(raw.entries)||!raw.entries.length){
+    alert('CLIP Attendance ডেটা পাওয়া যায়নি। আগে আপনার পোর্টাল থেকে "Copy Attendance Data for CLIP" চাপুন অথবা নতুন করে বুকমার্ক সেভ করুন।');
+    return;
+  }
+  const norm=s=>String(s||'').trim().toUpperCase();
+  const rows=Array.from(document.querySelectorAll('table tr'));
+  let filled=0;
+  for(const item of raw.entries){
+    const wId=norm(item.workerId);
+    const wName=norm(item.workerName);
+    const dayStr=String(item.day);
+    const dateStr=item.date;
+    for(const tr of rows){
+      const rowText=norm(tr.innerText);
+      if(!rowText)continue;
+      if((wId && rowText.includes(wId)) || (wName && rowText.includes(wName))){
+        const inputs=Array.from(tr.querySelectorAll('select,input[type="text"],input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"])'));
+        for(const el of inputs){
+          const hint=norm((el.name||'')+' '+(el.id||'')+' '+(el.getAttribute('placeholder')||'')+' '+(el.getAttribute('aria-label')||''));
+          const cellIndex=el.closest('td')?.cellIndex;
+          const headerText=cellIndex!=null?norm(tr.closest('table')?.querySelectorAll('th')[cellIndex]?.innerText):'';
+          if(hint.includes(dateStr) || hint==='D'+dayStr || hint==='DAY'+dayStr || headerText===dayStr || headerText===dateStr){
+            if(el.tagName==='SELECT'){
+              const opt=Array.from(el.options).find(o=>norm(o.value)===norm(item.status)||norm(o.text).includes(norm(item.status)));
+              if(opt)el.value=opt.value;
+            }else{
+              el.value=item.status;
+            }
+            el.dispatchEvent(new Event('input',{bubbles:true}));
+            el.dispatchEvent(new Event('change',{bubbles:true}));
+            filled++;
+            break;
+          }
+        }
+      }
+    }
+  }
+  alert('CLIP Auto-Fill সম্পন্ন: '+filled+' টি ফিল্ড আপডেট হয়েছে। সাবমিট করার আগে একবার মিলিয়ে নিন।');
+})();`;
+}
+function prepareClipSync(){
+  if(!$('clipPreviewBox'))return;
+  const m=$('clipMonth')?.value||ym;
+  const entries=getClipRows();
+  $('clipEntryCount').textContent=entries.length;
+  const payload={source:'WorkerAdminPortal',month:m,entries};
+  const jsonStr=JSON.stringify(payload);
+  $('clipPreviewBox').value=JSON.stringify(payload,null,2);
+  const code=buildClipAutoFillCode(jsonStr);
+  $('clipBookmarkletLink').href='javascript:'+encodeURIComponent(code);
+}
+async function copyClipPayload(){
+  prepareClipSync();
+  const text=$('clipPreviewBox').value;
+  try{
+    await navigator.clipboard.writeText(text);
+    alert('CLIP Attendance ডেটা কপি হয়েছে! এখন clip.utclconnect.com-এ Login as Contractor করে Timesheet পেজ খুলুন।');
+  }catch(e){
+    $('clipPreviewBox').select();
+    document.execCommand('copy');
+    alert('CLIP Attendance ডেটা কপি হয়েছে!');
+  }
+}
+async function copyConsoleScript(){
+  prepareClipSync();
+  const m=$('clipMonth')?.value||ym;
+  const payload={source:'WorkerAdminPortal',month:m,entries:getClipRows()};
+  const code=buildClipAutoFillCode(JSON.stringify(payload));
+  try{
+    await navigator.clipboard.writeText(code);
+    alert('Console Auto-Fill Script কপি হয়েছে! CLIP-এর Timesheet পেজে F12 চেপে Console-এ পেস্ট করুন।');
+  }catch(e){
+    alert('কপি করতে সমস্যা হয়েছে, অনুগ্রহ করে Bookmarklet ব্যবহার করুন।');
+  }
+}
+function exportClipCSV(){
+  const m=$('clipMonth')?.value||ym;
+  const entries=getClipRows();
+  if(!entries.length)return alert('এই মাসে কোনো Attendance এন্ট্রি নেই।');
+  const csv=['Worker ID,Worker Name,Date,Day,Status,OT Hours',
+    ...entries.map(e=>`"${e.workerId}","${e.workerName.replace(/"/g,'""')}","${e.date}",${e.day},"${e.status}",${e.ot}`)
+  ].join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`CLIP_Timesheet_${m}.csv`;
+  a.click();
+}
+
 function loadWorkerAllowanceEditor(){let w=db.workers.find(x=>x.id===$('payWorker').value);if(!w)return alert('আগে Worker নির্বাচন করুন।');$('workerAllowanceRows').innerHTML=workerRules(w).map((r,i)=>`<tr><td>${esc(r.name)}</td><td><select id="waType_${i}"><option value="fixed" ${r.type==='fixed'?'selected':''}>Fixed ₹ / দিন</option><option value="percent" ${r.type==='percent'?'selected':''}>Daily Wage-এর % / দিন</option></select></td><td><input id="waRate_${i}" type="number" min="0" step="0.01" value="${Number(r.rate)||0}"></td></tr>`).join('');$('workerAllowanceEditor').classList.remove('hidden')}function saveWorkerAllowanceOverrides(){let w=db.workers.find(x=>x.id===$('payWorker').value);if(!w)return alert('Worker নির্বাচন করুন।');let overrides={};db.allowanceRules.forEach((r,i)=>{let rate=Number($('waRate_'+i).value);if(!Number.isFinite(rate)||rate<0){alert('Rate শূন্য বা তার বেশি দিন।');throw new Error('Invalid worker allowance rate')}overrides[r.id]={type:$('waType_'+i).value,rate}});w.allowanceOverrides=overrides;saveDB();adminPayroll();alert('এই Worker-এর Allowance Rate সংরক্ষণ হয়েছে।')}function resetWorkerAllowanceOverrides(){let w=db.workers.find(x=>x.id===$('payWorker').value);if(!w)return; if(!confirm('এই Worker-এর আলাদা Rate মুছে Global Settings ব্যবহার করবেন?'))return;delete w.allowanceOverrides;saveDB();loadWorkerAllowanceEditor();adminPayroll();alert('Global Allowance Rates প্রয়োগ হয়েছে।')}
 function renderAllowanceSettings(){if(!$('allowanceSettingsRows'))return;$('allowanceSettingsRows').innerHTML=db.allowanceRules.map((r,i)=>`<tr><td>${esc(r.name)}</td><td><select id="alType_${i}"><option value="fixed" ${r.type==='fixed'?'selected':''}>Fixed amount per attendance day (₹)</option><option value="percent" ${r.type==='percent'?'selected':''}>Percentage of Daily Wage per day (%)</option></select></td><td><input id="alRate_${i}" type="number" min="0" step="0.01" value="${Number(r.rate)||0}"></td></tr>`).join('')}function saveAllowanceSettings(){db.allowanceRules.forEach((r,i)=>{let type=$('alType_'+i).value,rate=Number($('alRate_'+i).value);if(!Number.isFinite(rate)||rate<0){alert('Rate শূন্য বা তার বেশি দিন।');throw new Error('Invalid allowance rate')}r.type=type;r.rate=rate});saveDB();renderAllowanceSettings();alert('Allowance settings saved. এখন থেকে নতুন Rate অনুযায়ী হিসাব হবে।')}async function changeAdminPass(){let p=$('newAdminPass').value;if(p.length<6)return alert('কমপক্ষে 6 অক্ষরের নতুন পাসওয়ার্ড দিন।');try{await window.firebaseBridge.changeAdminPassword(p);$('newAdminPass').value='';alert('Firebase Admin password পরিবর্তন হয়েছে।')}catch(e){alert('Password পরিবর্তন হয়নি: '+(e.message||e));}}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function js(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'")}
 window.login = login;
